@@ -51,43 +51,43 @@ The library can be downloaded (`zip` or `tar`), cloned or used as submodule in a
 
 ```sh
 mkdir -p ./core_types/
-git clone https://github.com/0x007E/core_types-gfx.git ./core_types
-mv ./core_types/core_types-gfx ./core_types/gfx
+git clone https://github.com/0x007E/core_types-gfx.git     ./core_types
+mv ./core_types/core_types-gfx                             ./core_types/gfx
 
 mkdir -p ./drivers/led/
 git clone https://github.com/0x007E/drivers-led-apa102.git ./drivers/led
-mv ./drivers/led/drivers-led-apa102 ./drivers/led/apa102
+mv ./drivers/led/drivers-led-apa102                        ./drivers/led/apa102
 
 mkdir -p ./hal/
-git clone https://github.com/0x007E/hal-common.git ./hal
-mv ./hal/hal-common ./hal/common
+git clone https://github.com/0x007E/hal-common.git         ./hal
+mv ./hal/hal-common                                        ./hal/common
 
 # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 # Hardware abstraction layer of SPI (Must fit the used plattform)
 mkdir -p ./hal/avr0/
-git clone https://github.com/0x007E/hal-avr0-spi.git ./hal/avr0
-mv ./hal/avr0/hal-avr0-spi ./hal/avr0/spi
+git clone https://github.com/0x007E/hal-avr0-spi.git       ./hal/avr0
+mv ./hal/avr0/hal-avr0-spi                                 ./hal/avr0/spi
 # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 mkdir -p ./utils/
-git clone https://github.com/0x007E/utils-macros.git  ./utils
-mv ./utils/utils-macros  ./utils/macros
+git clone https://github.com/0x007E/utils-macros.git       ./utils
+mv ./utils/utils-macros                                    ./utils/macros
 ```
 
 ### Using as `git submodule`
 
 ```sh
-git submodule add https://github.com/0x007E/core_types-gfx.git        core_types/gfx
+git submodule add https://github.com/0x007E/core_types-gfx.git      ./core_types/gfx
 
-git submodule add https://github.com/0x007E/drivers-led-apa102.git    drivers/led/apa102
-git submodule add https://github.com/0x007E/hal-common.git            hal/common
+git submodule add https://github.com/0x007E/drivers-led-apa102.git  ./drivers/led/apa102
+git submodule add https://github.com/0x007E/hal-common.git          ./hal/common
 
 # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 # Hardware abstraction layer of SPI (Must fit the used plattform)
-git submodule add https://github.com/0x007E/hal-avr0-spi.git          hal/avr0/spi
+git submodule add https://github.com/0x007E/hal-avr0-spi.git        ./hal/avr0/spi
 # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-git submodule add https://github.com/0x007E/utils-macros.git          utils/macros
+git submodule add https://github.com/0x007E/utils-macros.git        ./utils/macros
 ```
 
 ## Programming
@@ -106,7 +106,7 @@ int main(void)
 		0xF0,
 		0xFF,
 		APA102_MAX_INTENSITY
-	}
+	};
 
 	// To change the color independently on every led
 	APA102_SOF();
