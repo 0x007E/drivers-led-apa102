@@ -41,10 +41,12 @@ static void apa102_frame(unsigned char flag, const GFX_RGBA_Color *color)
  */
 void apa102_init(void)
 {
+    GFX_RGBA_Color color = (GFX_RGBA_Color){0x00, 0x00, 0x00, APA102_MIN_INTENSITY};
+
     APA102_SOF();
-    for (unsigned char i=0; i < APA102_NUMBER_OF_LEDS; i++)
+    for (unsigned int i=0; i < APA102_NUMBER_OF_LEDS; i++)
     {
-        apa102_frame(APA102_START_FLAG, &(GFX_RGBA_Color){APA102_MIN_INTENSITY, 0x00, 0x00, 0x00});
+        apa102_frame(APA102_START_FLAG, &color);
     }
     APA102_EOF();
 }
@@ -134,10 +136,12 @@ void apa102_leds(const GFX_RGBA_Color *color)
  */
 void apa102_led_off(void)
 {
+    GFX_RGBA_Color color = (GFX_RGBA_Color){0x00, 0x00, 0x00, APA102_MIN_INTENSITY};
+
     #ifdef APA102_POWER_SAVING_AVAILABLE
-        apa102_frame(APA102_SLEEP_FLAG, &(GFX_RGBA_Color){APA102_MIN_INTENSITY, 0x00, 0x00, 0x00});
+        apa102_frame(APA102_SLEEP_FLAG, &color);
     #else
-        apa102_frame(APA102_START_FLAG, &(GFX_RGBA_Color){APA102_MIN_INTENSITY, 0x00, 0x00, 0x00});
+        apa102_frame(APA102_START_FLAG, &color);
     #endif
 }
 
@@ -155,7 +159,7 @@ void apa102_leds_off(void)
 {
     APA102_SOF();
 
-    for (unsigned char i=0; i < APA102_NUMBER_OF_LEDS; i++)
+    for (unsigned int i=0; i < APA102_NUMBER_OF_LEDS; i++)
     {
         apa102_led_off();
     }
